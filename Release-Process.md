@@ -44,4 +44,4 @@ _Note: Select y when prompted "Would you like to add/delete them in the svn work
 woorelease release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/pinterest-for-woocommerce/tree/release/x.x.x
 ```
 2. When prompted for changelog entries add the ones copied from the develop branch.
-3. Create a PR to merge release branch back to trunk and develop. Example: https://github.com/woocommerce/pinterest-for-woocommerce/pull/439
+3. Create a PR to merge the release branch back to develop. Example: https://github.com/woocommerce/pinterest-for-woocommerce/pull/439
