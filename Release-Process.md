@@ -15,6 +15,10 @@ git checkout -b release/x.x.x
 
 :warning: That still misses the entries from other branches, forks, and PR-to-PRs. You may redo this step for other branches, or inspect the list of all commits for "Merge pull request …", and check manually.
 
+## Updating translations
+
+The translation strings in the `.pot` file need to be updated for the release. This can be done automatically by running `gulp translate`, and then commit the results to the repository.
+
 ## Simulated release
 
 ```
