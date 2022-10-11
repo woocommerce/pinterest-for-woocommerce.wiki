@@ -9,10 +9,6 @@ git checkout develop
 git checkout -b release/x.x.x
 ```
 
-## Updating translations
-
-The translation strings in the `.pot` file need to be updated for the release. This can be done automatically by running `gulp translate`, and then commit the results to the repository.
-
 ## Simulated release
 
 ```
