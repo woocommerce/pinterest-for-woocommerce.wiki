@@ -3,6 +3,8 @@
 1. Configure WooCommerce with products, and a valid payment processor (dev Stripe, or cash on delivery option in WC Settings > Payments) so that you can complete checkout.
 2. Business Pinterest Account already verified on Pinterest.
 
+## 0.0 WooCommerce activation Check
+- [ ] Install and activate the plugin without WooCommerce activated.
 
 ## **1.0 Onboarding flow**
 
