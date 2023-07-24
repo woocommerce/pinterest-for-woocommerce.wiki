@@ -1,46 +1,29 @@
-## Prepping for release:
+## Release basics
 
-1. Download the woorelease.zip [from the latest release](https://href.li/?https://github.com/woocommerce/woorelease/releases/latest), and store the phar somewhere locally.
+We use GitHub workflow to automate the process. You will still need to use `woorelease` locally and do a few steps manually in GitHub.
 
-2. Generally you can use the `develop` branch to do release.
+1. Go to [Actions > Prepare New Release](https://github.com/woocommerce/pinterest-for-woocommerce/actions/workflows/prepare-release.yml).
+2. Open the _"Run workflow"_ dropdown, fill in the details, and click _"Run workflow"_ button.
+   ![image](https://github.com/woocommerce/pinterest-for-woocommerce/assets/17435/0ecb0189-28ea-48db-bd10-844936fd66ca)
 
-## Simulated release
 
-```
-product_version=<new version to be released>
 
-# The following is optional for when a newer version of WC or WP has been released.
-# More info: https://github.com/woocommerce/woorelease/wiki/Usage
-wc_tested=<latest compatible WC version>
-wp_tested=<latest compatible WP version>
+3. Wait for the new release PR to be created by the _github-actions[bot]_.
+4. Follow the steps from the new PR. Some more hints and troubleshooting are provided below.
 
-# Branch should be the `develop` branch
-woorelease simulate --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/pinterest-for-woocommerce/tree/develop
-```
+### Prerequisites and Reading
 
-_Note: Select y when prompted "Would you like to add/delete them in the svn working copy?"_
+#### GitFlow
 
-#### Review the changelog
+We use the GitFlow branching model. Check out the https://venturesp2.wordpress.com/how-we-work/working-with-code/#base-branch if you haven't already.
 
-If you're using the latest `woorelease` you should have all the PRs covered (see 374-gh-woocommerce/woorelease).
-However, check in case there are some entries missing, need reword, or to be deleted. You can either change/delete them manually, or edit respective PRs by changing its title, `### Changelog entry` section, or assigning the `changelog: none` label.
+#### Woorelease
 
-If you changed something manually, copy the result, so you could use it in the final release.
+*woorelease* is used to deploy to WooCommerce.com: <https://github.com/woocommerce/woorelease>
 
-### Check build
-
-1. Check temporary folder for pinterest-for-woocommerce.zip
-1. Install zip file on a test site
-1. Confirm it activates without warnings/errors and is showing the right versions
-1. Run a few basic smoke tests
-
-## Final release
-
-1. Run:
-
-```
-woorelease release --product_version=x.x.x --wc_tested=y.y --generate_changelog https://github.com/woocommerce/pinterest-for-woocommerce/tree/develop
-```
-
-2. When prompted for changelog entries double-check, and apply any changes (from simulation phase) if needed.
-3. When the release is done, merge `develop` branch into `trunk` branch.
+**⚠ IMPORTANT** Some Woorelease pre-configuration is necessary:
+- Download the `woorelease.zip` from [the latest release](https://href.li/?https://github.com/woocommerce/woorelease/releases/latest), then unzip the archive and install the `woorelease.phar` to use locally.      
+- <https://github.com/woocommerce/woorelease/wiki/Prerequisites>
+   - Retrieve the Ventures WooCommerce.com API Keys (Secret store → "Team Ventures – WooCommerce.com").
+   - Generate your own [GitHub API Keys](https://github.com/settings/tokens).
+   - Ensure you have your SSH keys [added to GitHub](https://github.com/settings/keys), as Woorelease uses SSH to clone repos.
