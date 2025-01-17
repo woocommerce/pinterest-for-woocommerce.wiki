@@ -14,7 +14,6 @@
 2. Start the onboarding flow by going to:
     * **Marketing** > **Pinterest**
     * **WooCommerce** > **Home** > **Things to do next**
-    * For new WooCommerce navigation. (need to install “**WooCommerce Admin**”. Then go to “**WooCommerce** > **Settings** > **Advanced Tab** > **Features**” and check the “**Navigation**” option.)
     * **WooCommerce** > **Extensions** > **Pinterest**
 
 3. And Click on “**Get Started**”
@@ -85,10 +84,9 @@ Options:
 
 1. Should be displayed by default when the user navigates to:
     1. Marketing > Pinterest
-    2. WooCommerce > Extensions > Pinterest (New Navigation)
 2. Should show the status of the Products synced with the Pinterest Business account. Pinterest feed/sync needs to be approved by Pinterest.
 3. XML feed should be created on **/wp-content/uploads/pinterest-for-woocommerce-xxxxxx.xml**
-4. The Pinterest feed should be updated every 10 minutes (hook **pinterest-for-woocommerce-handle-sync** on Scheduled Actions can be run manually) 
+4. The Pinterest feed should be updated every 10 minutes (hook **pinterest-for-woocommerce-handle-feed-registration** on Scheduled Actions can be run manually) 
 5. If sync is approved, it should be synched every 24hs. (On the Pinterest Business account board: Ads > Catalogs should show the status)
 6. Product sync can be disabled on the Settings page (Product Sync > Enable Product Sync option)
 7. Feed will be deleted from the site (not from the Pinterest account) when:
@@ -152,8 +150,11 @@ The Pinterest plugin will add fields on the Product page edition. These fields a
 
 ## **6.0 Tracking Conversion**
 
-Should track User &lt;> Site interaction with the Pinterest Business Account (on Pinterest Business board can be checked on “Ads > Conversions”)
-
+Should track User &lt;> Site interaction with the Pinterest Business Account. This can be checked by:
+- Create an add on the Pinterest site at Manage Campaigns -> Ad reporting
+- Create some activity on the product pages.
+- On the Pinterest site go to Manage Business -> Conversions
+- You should see the events listed on the "All events overview." 
 
 
 * Tracking conversion can be disabled on the Settings page. (Enabled by default)
@@ -183,7 +184,9 @@ Should track User &lt;> Site interaction with the Pinterest Business Account (on
 
 ## **7.0 Enhanced Match support**
 
-Should add to the Tracking Conversion event a hashed email so can be matched on Pinterest
+Should add to the Tracking Conversion event a hashed email so can be matched on Pinterest.
+
+You can confirm this just by navigating to a product page and searching for `pintrk` using dev tools scripts view, and ensuring something like the following exists:
 
 
 ```
@@ -203,6 +206,8 @@ Merchants can expose [OpenGraph metadata](https://ogp.me/) for products and post
 
 * Metadata passes validation in [Pinterest Rich Pins Validator](https://developers.pinterest.com/tools/url-debugger/).
 * Merchants can disable Rich Pins for products and/or pages. (Enabled by Default)
+
+The meta tags below should appear in the HTML source of the product pages.
 
 **Example for the product**:
 
