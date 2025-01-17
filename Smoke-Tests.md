@@ -151,7 +151,7 @@ The Pinterest plugin will add fields on the Product page edition. These fields a
 ## **6.0 Tracking Conversion**
 
 Should track User &lt;> Site interaction with the Pinterest Business Account. This can be checked by:
-- Create an add on the Pinterest site at Manage Campaigns -> Ad reporting
+- Create an ad on the Pinterest site at Manage Campaigns -> Ad reporting
 - Create some activity on the product pages.
 - On the Pinterest site go to Manage Business -> Conversions
 - You should see the events listed on the "All events overview." 
