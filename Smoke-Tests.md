@@ -73,8 +73,9 @@ Options:
 1. Should show the Pinterest user_id that is connected to the Pinterest plugin
 2. The merchant should be able to Disconnect accounts by clicking on “**Disconnect**”
     1. It will delete all feeds on the Pinterest account
-3. Should show the domain that is verified
-4. It should show the Advertiser and Tracking tag selected on the onboarding flow. If a Merchant has more than one, it can be updated.
+3. After disconnecting, the merchant should be able to connect again straight away without reloading or clearing anything. A fresh authorization is required each time.
+4. Should show the domain that is verified
+5. It should show the Advertiser and Tracking tag selected on the onboarding flow. If a Merchant has more than one, it can be updated.
     2. If Merchant has more than one advertiser it should be possible to change it
 
 
@@ -243,6 +244,12 @@ The meta tags below should appear in the HTML source of the product pages.
 Shoppers can save (pin) products to Pinterest from the product page and archive pages, e.g. shop page.
 
 This option can be disabled on the Settings page. (Enabled by default)
+
+Check all of the following:
+
+1. **Product with a featured image.** The button renders as a link. Clicking it opens Pinterest's save window.
+2. **Product with no featured image.** Pinterest renders a bookmarklet control instead of a link. It must be reachable with the Tab key and activate with Enter and Spacebar, opening the in-page save dialog. Screen readers should announce the product name, not just “Save”.
+3. **Block themes using the Product Collection block.** Paginate, filter or sort the collection without a full page reload. The button must still render and keep its styling on the newly loaded products.
 
 ### **Pre-release tests that we must do before release.**
 
